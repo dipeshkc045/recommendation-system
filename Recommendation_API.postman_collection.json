@@ -1,0 +1,109 @@
+{
+  "info": {
+    "_postman_id": "recommendation-api",
+    "name": "Recommendation API",
+    "description": "Collection for testing Product Recommendation FastAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["health"]
+        },
+        "description": "Verify the API server is running"
+      }
+    },
+    {
+      "name": "Get Recommendations",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_id\": 1001,\n  \"top_k\": 5,\n  \"remove_seen\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/recommend",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["recommend"]
+        },
+        "description": "Get product recommendations for a customer"
+      }
+    },
+    {
+      "name": "Get Recommendations (Path)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/customer/1001?top_k=5",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["customer", "1001"],
+          "query": [
+            {
+              "key": "top_k",
+              "value": "5"
+            }
+          ]
+        },
+        "description": "Alternative endpoint using path parameters"
+      }
+    },
+    {
+      "name": "Bulk Recommendations",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_ids\": [1001, 1002, 1003],\n  \"top_k\": 5\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/recommend-bulk",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["recommend-bulk"]
+        },
+        "description": "Get recommendations for multiple customers"
+      }
+    },
+    {
+      "name": "Model Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/model-info",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["model-info"]
+        },
+        "description": "Get information about the trained model"
+      }
+    }
+  ]
+}
